@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>ボクセル鬼ごっこ</title>
+<html lang="ja"><head><meta charset="utf-8"><title>逃○中</title>
 <meta name="claude:search" content="ボクセルアート風の3D鬼ごっこゲーム。CPUの鬼5人とCPU逃走者15人がいるマップで、ルーレットを使いながら制限時間まで逃げ切る。マイクラ風のブロックキャラクターが登場する。">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="description" content="ボクセルアートの3D逃走中風ゲーム。ハンターから逃げ続けてスコアを稼ごう。スマホ対応。"><meta property="og:title" content="ボクセル逃走中"><meta property="og:description" content="ハンターから逃げ続けてスコアを稼ぐ、ボクセルアートの3D逃走中風ゲーム。スマホで遊べます。"><meta property="og:type" content="website"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="description" content="ボクセルアートの3D逃走中風ゲーム。ハンターから逃げ続けてスコアを稼ごう。スマホ対応。"><meta property="og:title" content="逃○中"><meta property="og:description" content="ハンターから逃げ続けてスコアを稼ぐ、ボクセルアートの3D逃走中風ゲーム。スマホで遊べます。"><meta property="og:type" content="website"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#8fd0ff;--hud:rgba(20,24,40,.72);--tx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2a3d}}
@@ -23,7 +23,7 @@ button{font:inherit;font-weight:bold;background:#ffd23a;color:#222;border:0;bord
 </style></head><body>
 <div id="hud" class="p"></div><div id="hud2" class="p"></div><button id="pb">⏸ ポーズ</button><div id="pz"><h1>PAUSE</h1><button id="rs">再開</button></div><div id="shv"><img id="shi" alt=""><p>画像を長押しして保存・共有できます</p><p id="sht"></p><button id="shk">文面とリンクをコピー</button><a id="sha" download="voxel-tohsochu.jpg">画像を保存</a><button id="shc">閉じる</button></div><div id="note" class="p"></div><div id="pr" class="p"></div>
 <div id="stick"><div id="knob"></div></div><div id="act">ルーレット</div>
-<div id="ov"><h1 style="color:#f5c400;font-style:italic;text-shadow:3px 3px 0 #000">ボクセル逃走中</h1>
+<div id="ov"><h1 style="color:#f5c400;font-style:italic;text-shadow:3px 3px 0 #000">逃○中</h1>
 <p>移動：WASD / 矢印キー（スマホはスティック）<br>ルーレット・ボタン：E / スペース（スマホは右下のボタン）<br>ポーズ：P / Esc</p>
 <button id="go">スタート</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -199,16 +199,16 @@ document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});doc
 const SHARE_URL='';
 $('shc').onclick=()=>{$('shv').style.display='none'};$('shk').onclick=()=>{try{navigator.clipboard.writeText(window.shTxt||'')}catch(e){}$('shk').textContent='コピーしました'};
 function tmS(){return Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0')}
-async function makeShare(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);g.fillStyle='#f5c400';g.fillRect(0,0,W,16);g.fillRect(0,H-16,W,16);g.textAlign='center';g.font='italic 900 76px sans-serif';g.fillText('ボクセル逃走中',W/2,120);
+async function makeShare(){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,W,H);g.fillStyle='#f5c400';g.fillRect(0,0,W,16);g.fillRect(0,H-16,W,16);g.textAlign='center';g.font='italic 900 76px sans-serif';g.fillText('逃○中',W/2,120);
 const fx=60,fy=160,fw=960,fh=780;
 if(capImg){try{await capImg.decode()}catch(e){}g.imageSmoothingEnabled=false;const iw=capImg.naturalWidth||capImg.width,ih=capImg.naturalHeight||capImg.height,s=Math.max(fw/iw,fh/ih),dw=iw*s,dh=ih*s;g.save();g.beginPath();g.rect(fx,fy,fw,fh);g.clip();g.drawImage(capImg,fx+(fw-dw)/2,fy+(fh-dh)/2,dw,dh);g.restore()}else{g.fillStyle='#222';g.fillRect(fx,fy,fw,fh)}
 g.lineWidth=10;g.strokeStyle='#f5c400';g.strokeRect(fx,fy,fw,fh);
 const sc=Math.floor(score),tm=tmS();
 const card=(y,l,v)=>{g.fillStyle='#000';g.fillRect(60,y,960,130);g.lineWidth=6;g.strokeStyle='#f5c400';g.strokeRect(60,y,960,130);g.fillStyle='#f5c400';g.fillRect(60,y,300,130);g.fillStyle='#000';g.font='900 42px sans-serif';g.textAlign='center';g.fillText(l,210,y+82);g.fillStyle='#fff';g.font='italic 900 76px sans-serif';g.textAlign='right';g.fillText(v,1000,y+94)};
 card(960,'スコア',sc.toLocaleString()+' pt');card(1110,'生き残り時間',tm);
-g.fillStyle='#f5c400';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('#ボクセル逃走中',W/2,1300);
+g.fillStyle='#f5c400';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('#逃○中',W/2,1300);
 return new Promise(r=>c.toBlob(r,'image/jpeg',.9))}
-async function shareImg(){const bt=$('sh');bt.disabled=true;try{const b=await makeShare();const url=(typeof SHARE_URL==='string'&&SHARE_URL)||(/^https?:/.test(location.href)?location.href.split('#')[0]:'');const txt='ボクセル逃走中｜スコア '+Math.floor(score).toLocaleString()+'pt／生き残り '+tmS()+'！ #ボクセル逃走中'+(url?'\n'+url:'');const f=new File([b],'voxel-tohsochu.jpg',{type:'image/jpeg'});
+async function shareImg(){const bt=$('sh');bt.disabled=true;try{const b=await makeShare();const url=(typeof SHARE_URL==='string'&&SHARE_URL)||(/^https?:/.test(location.href)?location.href.split('#')[0]:'');const txt='逃○中｜スコア '+Math.floor(score).toLocaleString()+'pt／生き残り '+tmS()+'！ #逃○中'+(url?'\n'+url:'');const f=new File([b],'voxel-tohsochu.jpg',{type:'image/jpeg'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});bt.disabled=false;return}catch(e){if(e&&e.name==='AbortError'){bt.disabled=false;return}}}
 window.shTxt=txt;$('sht').textContent=txt;$('shk').textContent='文面とリンクをコピー';const u=URL.createObjectURL(b);$('shi').src=u;$('sha').href=u;$('shv').style.display='flex'}catch(e){}bt.disabled=false}
 // loop
