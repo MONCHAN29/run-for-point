@@ -25,7 +25,7 @@ button{font:inherit;font-weight:bold;background:#ffd23a;color:#222;border:0;bord
 <div id="stick"><div id="knob"></div></div><div id="act">ボタン</div>
 <div id="ov"><h1 style="color:#f5c400;font-style:italic;text-shadow:3px 3px 0 #000">逃○中</h1>
 <p>移動：WASD / 矢印キー（スマホはスティック）<br>ルーレット・ボタン：E / スペース（スマホは右下のボタン）<br>協力（ハンターと伝説の四天王編）：CPUに近づいて E / スペース<br>ポーズ：P / Esc</p>
-<div id="m1" class="mm"><button id="go">ハンターと究極の誘惑編<small id="hs1"></small></button><button id="go2">ハンターと伝説の四天王編<small id="hs2"></small></button><button id="go3">現実とハンターと模倣編<small id="hs3"></small></button></div>
+<div id="m1" class="mm"><button id="go">ハンターと究極の誘惑編<small id="hs1"></small></button><button id="go2">ハンターと伝説の四天王編<small id="hs2"></small></button><button id="go3">現実とハンターと模倣編<small id="hs3"></small></button><button id="go4">暗闇のハンター編<small id="hs4"></small></button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const R=Math.random,PI=Math.PI,$=id=>document.getElementById(id);
@@ -34,7 +34,7 @@ const scene=new THREE.Scene();scene.background=new THREE.Color(0x8fd0ff);scene.f
 const cam=new THREE.PerspectiveCamera(55,1,.1,200);
 const ren=new THREE.WebGLRenderer({antialias:false});ren.setPixelRatio(Math.min(devicePixelRatio,1));document.body.appendChild(ren.domElement);
 function rs(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
-scene.add(new THREE.HemisphereLight(0xffffff,0x6a8a5a,.9));
+const hemi=new THREE.HemisphereLight(0xffffff,0x6a8a5a,.9);scene.add(hemi);const plight=new THREE.PointLight(0xfff2cc,0,16,2);scene.add(plight);
 const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(30,50,20);scene.add(sun);
 function tex(b,v,rep){const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d');
 for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=(R()-.5)*v;g.fillStyle=`rgb(${b[0]+d|0},${b[1]+d|0},${b[2]+d|0})`;g.fillRect(x,y,1,1)}
@@ -51,7 +51,7 @@ m.scale.set(w,h,d);m.position.set(x,h/2,z);world.add(m);
 const c={x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,on:true,m,b:!wall,x,z,w,d};cols.push(c);
 if(!wall)bx(world,w+.4,.4,d+.4,x,h+.2,z,0x6b3a2a);return c}
 // jail (-37..-29) with door on east side
-const J={x0:-37,x1:-29,z0:-37,z1:-29},EXIT={x:4,z:0};const BP=[{x:-26,z:22},{x:27,z:24},{x:25,z:-24}];
+const J={x0:-37,x1:-29,z0:-37,z1:-29},EXIT={x:4,z:0};const BP=[{x:-26,z:22},{x:27,z:24},{x:25,z:-24}];const LP=[{x:-26,z:22},{x:27,z:24},{x:25,z:-24},{x:-27,z:-24},{x:2,z:-30}];
 addBox(15,0,.6,8.6,2.6,0x8a8f99,1);addBox(11,-4,8.6,.6,2.6,0x8a8f99,1);addBox(11,4,8.6,.6,2.6,0x8a8f99,1);
 addBox(7,-2.4,.6,3.4,2.6,0x8a8f99,1);addBox(7,2.4,.6,3.4,2.6,0x8a8f99,1);
 const door=addBox(7,0,.6,1.6,2.6,0xd9a441,1);
@@ -71,7 +71,7 @@ bx(dev,6,.12,6,RX,.06,RZ,0x2b2f3a);for(const[sx,sz]of[[-3,0],[3,0],[0,-3],[0,3]]
 const slotM=[];for(const[sx,sz]of[[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5],[1.5,1.5]]){const m=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:0x66ccff}));m.scale.set(1.4,.05,1.4);m.position.set(RX+sx,.15,RZ+sz);dev.add(m);slotM.push(m)}
 bx(dev,.4,5,.4,RX-3,2.5,RZ-3,0x555b66);bx(dev,.4,5,.4,RX+3,2.5,RZ-3,0x555b66);bx(dev,6.4,.5,.5,RX,5,RZ-3,0xf5c400);
 const dl=label('賞金アップ装置','#ffe066',1.3);dl.position.set(RX,6.3,RZ-3);dev.add(dl);
-function applyMode(){const co=coop,mi=mimic,no=co||mi;[wheel,ptr,rl,rbox.m,...bulbs].forEach(o=>o.visible=!no);rbox.on=!no;btns.forEach(b=>{b.g.visible=!no});rv.g.visible=!mi;dev.visible=co;r2.visible=co;r2box.on=co;r2box.m.visible=co}
+function applyMode(){const co=coop,mi=mimic||dark,no=co||mi;[wheel,ptr,rl,rbox.m,...bulbs].forEach(o=>o.visible=!no);rbox.on=!no;btns.forEach(b=>{b.g.visible=!no});rv.g.visible=!mi;lbG.visible=dark;dev.visible=co;r2.visible=co;r2box.on=co;r2box.m.visible=co}
 const R2X=-13,R2Z=0,r2=new THREE.Group();world.add(r2);r2.visible=false;
 const r2box=addBox(R2X,R2Z,2,2,2.2,0x2e7d32,1);r2box.on=false;r2box.m.visible=false;r2box.hid=true;
 const w2c=document.createElement('canvas');w2c.width=w2c.height=256;const w2g=w2c.getContext('2d');['#43a047','#fdd835','#e53935','#9e9e9e'].forEach((cl,i)=>{w2g.beginPath();w2g.moveTo(128,128);w2g.arc(128,128,126,i*PI/2,(i+1)*PI/2);w2g.closePath();w2g.fillStyle=cl;w2g.fill();w2g.strokeStyle='#fff';w2g.lineWidth=5;w2g.stroke()});w2g.fillStyle='#fff';w2g.beginPath();w2g.arc(128,128,24,0,2*PI);w2g.fill();w2g.fillStyle='#2e7d32';w2g.font='bold 34px sans-serif';w2g.textAlign='center';w2g.fillText('消',128,140);
@@ -79,6 +79,8 @@ const wheel2=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.25,40),[new THRE
 const bulbs2=[];for(let i=0;i<12;i++){const a=i*PI/6,b=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:0x55ff99}));b.scale.set(.2,.2,.2);b.position.set(R2X+Math.sin(a)*1.85,2.55,R2Z+Math.cos(a)*1.85);r2.add(b);bulbs2.push(b)}
 const ptr2=new THREE.Mesh(new THREE.ConeGeometry(.22,.55,4),new THREE.MeshLambertMaterial({color:0xd13b3b}));ptr2.rotation.x=PI;ptr2.position.set(R2X,3.0,R2Z-1.55);r2.add(ptr2);
 const r2l=label('消滅ルーレット','#9cffb0',1.4);r2l.position.set(R2X,4.3,R2Z);r2.add(r2l);
+const lbG=new THREE.Group();world.add(lbG);lbG.visible=false;
+const lbtns=LP.map(p=>{bx(lbG,1.6,.9,1.6,p.x,.45,p.z,0x444a55);const t=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:0xffe14a}));t.scale.set(1.1,.3,1.1);t.position.set(p.x,1.05,p.z);lbG.add(t);const l=label('照明電源','#ffe680',1.1);l.position.set(p.x,3,p.z);lbG.add(l);const b=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:0xffe14a,transparent:true,opacity:.3}));b.scale.set(.4,30,.4);b.position.set(p.x,15,p.z);lbG.add(b);return{x:p.x,z:p.z,t}});
 const colsStd=cols;const stdG=new THREE.Group();world.children.slice(0).forEach((c,i)=>{if(i===0||i>=window.jailN)stdG.add(c)});world.add(stdG);
 const mallG=new THREE.Group();world.add(mallG);mallG.visible=false;
 const fl=new THREE.Mesh(new THREE.PlaneGeometry(114,114),new THREE.MeshLambertMaterial({map:tex([226,222,212],16,57)}));fl.rotation.x=-PI/2;mallG.add(fl);
@@ -97,7 +99,7 @@ const rv=(()=>{const x=11,z=7.5;const rg=new THREE.Group();world.add(rg);bx(rg,1
 // buildings
 let tries=0;const bl=[];
 while(bl.length<34&&tries++<1500){const w=3+R()*5|0,d=3+R()*5|0,h=3+R()*4|0,x=(R()*2-1)*35,z=(R()*2-1)*35;
-if(BP.some(p=>Math.hypot(p.x-x,p.z-z)<7)||Math.hypot(x+13,z)<8||Math.hypot(x,z)<9||Math.hypot(x,z-14)<8||(x>-4&&x<24&&Math.abs(z)<10)||bl.some(b=>Math.abs(b.x-x)<(b.w+w)/2+2.5&&Math.abs(b.z-z)<(b.d+d)/2+2.5))continue;
+if(BP.some(p=>Math.hypot(p.x-x,p.z-z)<7)||LP.some(p=>Math.hypot(p.x-x,p.z-z)<7)||Math.hypot(x+13,z)<8||Math.hypot(x,z)<9||Math.hypot(x,z-14)<8||(x>-4&&x<24&&Math.abs(z)<10)||bl.some(b=>Math.abs(b.x-x)<(b.w+w)/2+2.5&&Math.abs(b.z-z)<(b.d+d)/2+2.5))continue;
 bl.push({x,z,w,d});addBox(x,z,w,d,h,new THREE.Color().setHSL(R(),.35,.65),0)}
 // characters
 function mkChar(o){const g=new THREE.Group(),legL=new THREE.Group(),legR=new THREE.Group(),armL=new THREE.Group(),armR=new THREE.Group();
@@ -138,17 +140,17 @@ if((dx*Math.sin(a.ang)+dz*Math.cos(a.ang))/d<(a.fc||Math.cos(PI/4)))return false
 for(const c of cols)if(c.on&&hit(a.x,a.z,b.x,b.z,c))return false;return true}
 // game state
 let P,onis,runs,jailed,state='ready',timeLeft,elapsed,cd,spin,revealT,doorT,noteT,band,marker,beacon,spinTxt=0;
-let score=0,rate=1000,fx=[],hi=0,inv=0,tb=null,boost=0,tbOn=[],paused=false,capImg=null,mode='normal',coop=false,fol=[],devOn=false,mall=false,BND=39,NRUN=9,dumDone=false,msn=0,mimic=false;try{hi=+localStorage.getItem('vo_hi')||0}catch(e){}const TC=[0xff2020,0xffa020,0xb050ff],RN=['ハンターが2体放出','ペナルティ -30000pt','ハンターが2体撤退','ボーナス +30000pt','CPU逃走者が復活','ハンターにあなたの位置が30秒伝わる','CPU逃走者が2人復活','10秒間無敵','誘惑ボタンがマップのどこかに出現','ハズレ…何も起こらなかった'];
+let score=0,rate=1000,fx=[],hi=0,inv=0,tb=null,boost=0,tbOn=[],paused=false,capImg=null,mode='normal',coop=false,fol=[],devOn=false,mall=false,BND=39,NRUN=9,dumDone=false,msn=0,mimic=false,dark=false,darkOn=false;try{hi=+localStorage.getItem('vo_hi')||0}catch(e){}const TC=[0xff2020,0xffa020,0xb050ff],RN=['ハンターが2体放出','ペナルティ -30000pt','ハンターが2体撤退','ボーナス +30000pt','CPU逃走者が復活','ハンターにあなたの位置が30秒伝わる','CPU逃走者が2人復活','10秒間無敵','誘惑ボタンがマップのどこかに出現','ハズレ…何も起こらなかった'];
 function note(t){$('note').textContent=t;$('note').style.display='block';noteT=3}
 function addOni(dm,rel){let p;for(let i=0;i<30;i++){p=randPt(0,0,BND-1);if(Math.hypot(p.x-P.x,p.z-P.z)>(mall?35:22))break}if(rel)p={x:(R()*2-1)*3,z:-50+(R()*2-1)*3};
 const o=mkEnt({skin:0x1a1a1a,shirt:0x0c0c0c,pants:0x0c0c0c,hair:0x050505,oni:1,s:1.25,w:1.05},p.x,p.z);o.dummy=!!dm;o.type=1;o.last=null;o.sT=0;o.tt=0;o.wi=0;o.wp=[0,1,2,3].map(()=>randPt(0,0,BND-3));
 o.mark=bx(o.root,.4,.4,.4,0,3.4,0,0xff2020);o.mark.material=o.mark.material.clone();onis.push(o)}
 function setTypes(){const n=onis.length,k=Math.round(n*Math.min(1,.2+.1*Math.floor(elapsed/30)));
 onis.forEach((o,i)=>{o.type=0;if(!o.ck)o.mark.material.color.setHex(TC[o.type])})}
-function init(m){mode=m||mode;coop=mode==='coop';mall=mode==='mall';mimic=mode==='mimic';setStage();while(ents.children.length)ents.remove(ents.children[0]);cols.forEach(c=>{c.on=true;c.m.visible=!c.hid});slots.forEach(s=>s.used=false);
+function init(m){mode=m||mode;coop=mode==='coop';mall=mode==='mall';mimic=mode==='mimic';dark=mode==='dark';darkOn=false;window.lbT=-1e9;setDark(false);setStage();covInit();while(ents.children.length)ents.remove(ents.children[0]);cols.forEach(c=>{c.on=true;c.m.visible=!c.hid});slots.forEach(s=>s.used=false);
 P=mkEnt({skin:0xf1c7a0,shirt:0x2f7bff,pants:0x24324f,hair:0xf5f5f5,s:1.1,w:1},0,14);P.ang=PI;marker=bx(P.root,.45,.45,.45,0,3.2,0,0xffdd33);
 beacon=bx(P.root,.4,40,.4,0,20,0,0xff3030);beacon.material=beacon.material.clone();beacon.material.transparent=true;beacon.material.opacity=.45;beacon.visible=false;
-onis=[];runs=[];jailed=[];for(let i=0;i<(mall?10:5);i++)addOni(false,mall);if(mimic)for(let i=0;i<20;i++)addOni(true);if(mimic){window.lk=0;onis.filter(o=>o.dummy).sort(()=>R()-.5).slice(0,2).forEach(o=>o.lucky=true)}timeLeft=mall?1800:TIME;elapsed=0;score=0;window.scT=0;rate=mimic?3000:1000;fx.length=0;inv=0;boost=0;tb=null;tbOn=[];paused=false;capImg=null;$('pz').style.display='none';btns.forEach(b=>{b.used=false;b.t.scale.y=.25;b.t.material.color.setHex(0xff2a2a)});rv.left=coop?Infinity:2;rv.t.scale.y=.25;rv.t.material.color.setHex(0x2ad4ff);fol=[];devOn=false;applyMode();mbtns.forEach(b=>{b.used=false;b.t.scale.y=.25;b.t.material.color.setHex(0xff2a2a)});msn=0;dumDone=false;if(mall)note('ミッション発動：ハンターを消滅させろ！ ボタン3か所をすべて押せ');cd=0;spin=0;revealT=0;doorT=0;noteT=0;band=0;
+onis=[];runs=[];jailed=[];for(let i=0;i<(mall?10:5);i++)addOni(false,mall);if(mimic)for(let i=0;i<20;i++)addOni(true);if(mimic){window.lk=0;onis.filter(o=>o.dummy).sort(()=>R()-.5).slice(0,2).forEach(o=>o.lucky=true)}timeLeft=mall?1800:TIME;elapsed=0;score=0;window.scT=0;rate=dark?2000:1000;fx.length=0;inv=0;boost=0;tb=null;tbOn=[];paused=false;capImg=null;$('pz').style.display='none';btns.forEach(b=>{b.used=false;b.t.scale.y=.25;b.t.material.color.setHex(0xff2a2a)});rv.left=coop?Infinity:2;rv.t.scale.y=.25;rv.t.material.color.setHex(0x2ad4ff);fol=[];devOn=false;applyMode();mbtns.forEach(b=>{b.used=false;b.t.scale.y=.25;b.t.material.color.setHex(0xff2a2a)});msn=0;dumDone=false;if(mall)note('ミッション発動：ハンターを消滅させろ！ ボタン3か所をすべて押せ');cd=0;spin=0;revealT=0;doorT=0;noteT=0;band=0;
 const sk=[0xf1c7a0,0xe0ac80,0xc68a5e,0x8d5a3b,0xffdcc0],hr=[0x222222,0x5a3a1e,0xb5651d,0xe8c44a,0x3a3a6a,0xc04a7a];
 for(let i=0;i<NRUN;i++){let p;for(let k=0;k<30;k++){p=mall?randPt(0,0,BND-2):{x:0,z:10};if(!(p.x>5&&p.x<17&&Math.abs(p.z)<6)&&(!mall||(Math.hypot(p.x-P.x,p.z-P.z)>8&&onis.every(o=>Math.hypot(o.x-p.x,o.z-p.z)>12))))break}
 const r=mkEnt({skin:sk[R()*5|0],shirt:new THREE.Color().setHSL(R(),.8,.55).getHex(),pants:[0x222233,0x444444,0x334422,0x663333][R()*4|0],hair:hr[R()*6|0],long:R()<.45,s:.9+R()*.2,w:.9+R()*.25},p.x,p.z);
@@ -169,6 +171,11 @@ if(k==3)score+=30000;
 if(k==4)revive();
 if(k==5)revealT=30;if(k==6){for(let i=0;i<2&&jailed.length;i++)revive()}if(k==7)inv=10;if(k==8)spawnTb();
 note('ルーレット：'+RN[k])}
+const CS=10;let NC=8,cov=[],clm=[];
+function covInit(){NC=Math.ceil(2*BND/CS);cov=new Array(NC*NC).fill(-60);clm=new Array(NC*NC).fill(null)}
+function cellI(v){return Math.max(0,Math.min(NC-1,Math.floor((v+BND)/CS)))}
+function markCov(o){const ci=cellI(o.x),cj=cellI(o.z);for(let i=ci-1;i<=ci+1;i++)for(let j=cj-1;j<=cj+1;j++){if(i<0||j<0||i>=NC||j>=NC)continue;const cx=(i+.5)*CS-BND,cz=(j+.5)*CS-BND;if(Math.hypot(cx-o.x,cz-o.z)<8)cov[i+j*NC]=elapsed}}
+function sweep(o,dt){markCov(o);if(!o.sg||Math.hypot(o.sg.x-o.x,o.sg.z-o.z)<2||(o.st-=dt)<0){for(let c=0;c<clm.length;c++)if(clm[c]===o)clm[c]=null;let bc=-1,bs=-1e9;for(let c=0;c<NC*NC;c++){if(clm[c]&&clm[c]!==o&&onis.includes(clm[c]))continue;const cx=((c%NC)+.5)*CS-BND,cz=(Math.floor(c/NC)+.5)*CS-BND;const sc=(elapsed-cov[c])-.15*Math.hypot(cx-o.x,cz-o.z)+R()*3;if(sc>bs){bs=sc;bc=c}}const cx=((bc%NC)+.5)*CS-BND,cz=(Math.floor(bc/NC)+.5)*CS-BND;o.sg=randPt(cx,cz,CS/2);o.st=18;clm[bc]=o;if(!free(o.sg.x,o.sg.z,.8)){cov[bc]=elapsed;o.sg=null;return}}go(o,o.sg.x,o.sg.z,ONI_SP*.7,dt)}
 function updOni(o,dt){if(o.stun>0){o.stun-=dt;o.moving=false;return}if(spin>0||inv>0)o.last=null;o.lk=Math.max(0,(o.lk||0)-dt);
 if((o.vt=(o.vt||0)-dt)<=0){o.vt=.12;const cs=[];if(spin<=0&&inv<=0&&(revealT>0||sees(o,P)))cs.push(P);for(const r of runs)if(r.state==='free'&&sees(o,r))cs.push(r);
 if(!(o.lk>0&&o.tg&&cs.includes(o.tg))){let b=null,bd=1e9;for(const c of cs){const d=Math.hypot(c.x-o.x,c.z-o.z);if(d<bd){bd=d;b=c}}if(b!==o.tg)o.lk=1.2;o.tg=b}}
@@ -179,7 +186,7 @@ if(o.last){if(Math.hypot(o.last.x-o.x,o.last.z-o.z)>1.5&&!o.sT){go(o,o.last.x,o.
 if(o.type===2){if(!o.sT)o.sT=7;o.sT-=dt;wander(o,dt,ONI_SP*.8,o.last.x,o.last.z,8);if(o.sT<=0){o.last=null;o.sT=0;o.tgt=null}return}
 o.last=null;o.tgt=null}
 if(o.type===1){const w=o.wp[o.wi];if(Math.hypot(w.x-o.x,w.z-o.z)<1.8)o.wi=(o.wi+1)%4;go(o,w.x,w.z,ONI_SP*.7,dt)}
-else wander(o,dt,ONI_SP*.5,o.x,o.z,22)}
+else sweep(o,dt)}
 function fleeDir(r,ne){let best=null,bs=-1e9;for(let i=0;i<16;i++){const a=i/16*2*PI,dx=Math.sin(a),dz=Math.cos(a);let ok=true;for(const s of[1.5,3,5]){if(!free(r.x+dx*s,r.z+dz*s,.5)){ok=false;break}}if(!ok)continue;const ex=r.x+dx*6,ez=r.z+dz*6;if(!free(ex,ez,.5))continue;let sc=Math.hypot(ex-ne.x,ez-ne.z);if(cols.some(c=>c.on&&hit(ne.x,ne.z,ex,ez,c)))sc+=8;sc-=Math.abs(((a-r.ang+3*PI)%(2*PI))-PI)*.6;if(sc>bs){bs=sc;best=[dx,dz]}}return best}
 function updFollow(r,dt){const i=fol.indexOf(r);const onp=Math.abs(P.x-RX)<3&&Math.abs(P.z-RZ)<3;let tx,tz;if(onp){const S=[[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5]];tx=RX+S[i%3][0];tz=RZ+S[i%3][1]}else{const a=i*2.1+1;tx=P.x+Math.sin(a)*1.7;tz=P.z+Math.cos(a)*1.7}const d=Math.hypot(tx-r.x,tz-r.z);if(d>.6)go(r,tx,tz,Math.min(P_SP*1.05,1.5+d*1.6),dt);else r.moving=false}
 function updRun(r,dt){if(r.coop){updFollow(r,dt);return}let ne=null,nd=1e9;for(const o of onis){const d=Math.hypot(o.x-r.x,o.z-r.z);if(d<nd){nd=d;ne=o}}
@@ -192,7 +199,7 @@ r.dsh=Math.max(0,(r.dsh||0)-dt);r.dc=Math.max(0,(r.dc||0)-dt);if(nd<5&&r.dc<=0){
 let fd=null;if(r.type===0||(r.type===2&&nd<7)){if((r.ft=(r.ft||0)-dt)<=0){r.ft=.25;r.fdv=fleeDir(r,ne)}fd=r.fdv}
 const[a,b]=fd||steerDir(r,tx,tz);step(r,a,b,RUN_F*(mall?1.15:1)*(r.dsh>0?(mall?1.3:1.25):1),dt);return}
 wander(r,dt,RUN_N,r.x,r.z,18)}
-function update(dt){elapsed+=dt;boost=Math.max(0,boost-dt);for(const o of onis)if(o.ckT>0){o.ckT-=dt;if(o.ckT<=0)o.mark.material.color.setHex(TC[0])}if(tbOn.length&&boost<=0){for(const o of tbOn){const i=onis.indexOf(o);if(i>=0){onis.splice(i,1);ents.remove(o.root)}}tbOn=[];note('誘惑ボーナス終了！ 増えたハンター20体が消滅した')}inv=Math.max(0,inv-dt);P.ch.visible=inv<=0||Math.floor(elapsed*10)%2===0;if(coop){fol=fol.filter(r=>r.state==='free'&&r.coop);if(fol.length){const pts=[P,...fol];if(onis.some(o=>pts.some(q=>Math.hypot(o.x-q.x,o.z-q.z)<8))){fol.forEach(r=>{r.coop=false;r.flee=true});fol=[];note('ハンターが接近！ 協力が解散した')}}const on=q=>Math.abs(q.x-RX)<3&&Math.abs(q.z-RZ)<3;const ab=(on(P)?1:0)+fol.filter(on).length;window.ab=ab;devOn=ab>=4;window.dr=[0,2000,3000,5000,10000][ab]}else{devOn=false;window.dr=0;window.ab=0}if(mall){timeLeft-=dt;if(timeLeft<=0)return end(true);if(!dumDone&&elapsed>=300){dumDone=true;for(let i=0;i<20;i++)addOni(true);note('ハンターが20体追加された！')}}
+function update(dt){elapsed+=dt;boost=Math.max(0,boost-dt);for(const o of onis)if(o.ckT>0){o.ckT-=dt;if(o.ckT<=0)o.mark.material.color.setHex(TC[0])}if(tbOn.length&&boost<=0){for(const o of tbOn){const i=onis.indexOf(o);if(i>=0){onis.splice(i,1);ents.remove(o.root)}}tbOn=[];note('誘惑ボーナス終了！ 増えたハンター20体が消滅した')}inv=Math.max(0,inv-dt);P.ch.visible=inv<=0||Math.floor(elapsed*10)%2===0;if(coop){fol=fol.filter(r=>r.state==='free'&&r.coop);if(fol.length){const pts=[P,...fol];if(onis.some(o=>pts.some(q=>Math.hypot(o.x-q.x,o.z-q.z)<8))){fol.forEach(r=>{r.coop=false;r.flee=true});fol=[];note('ハンターが接近！ 協力が解散した')}}const on=q=>Math.abs(q.x-RX)<3&&Math.abs(q.z-RZ)<3;const ab=(on(P)?1:0)+fol.filter(on).length;window.ab=ab;devOn=ab>=4;window.dr=[0,2000,3000,5000,10000][ab]}else{devOn=false;window.dr=(dark&&darkOn)?5000:0;window.ab=0}if(mall){timeLeft-=dt;if(timeLeft<=0)return end(true);if(!dumDone&&elapsed>=300){dumDone=true;for(let i=0;i<20;i++)addOni(true);note('ハンターが20体追加された！')}}
 window.scT=(window.scT||0)+dt;if(window.scT>=1){window.scT-=1;score+=(boost>0?10000:(window.dr>0?window.dr:rate))}
 cd=Math.max(0,cd-dt);revealT=Math.max(0,revealT-dt);if(noteT>0&&(noteT-=dt)<=0)$('note').style.display='none';
 if(doorT>0&&(doorT-=dt)<=0){door.on=true;door.m.visible=true}
@@ -210,29 +217,29 @@ for(const o of onis){if(o.stun>0||o.dummy)continue;if(spin<=0&&inv<=0&&Math.hypo
 function end(win){state='end';bgmStop();window.capReq=true;$('act').classList.remove('on');const sc0=Math.floor(score),pv=getHi(mode),nh=sc0>pv;if(nh)setHi(mode,sc0);window.nh=nh;window.hiv=Math.max(pv,sc0);$('ov').style.display='flex';$('ov').innerHTML=`<h1>${win?'完走！ 逃げ切った！':'ハンターに確保された…'}</h1><div class='res'><div class='rc'><i>${mall?'賞金':'スコア'}</i><b>${Math.floor(score).toLocaleString()} ${U()}</b></div><div class='rc'><i>生き残り時間</i><b>${Math.floor(elapsed/60)}:${String(Math.floor(elapsed%60)).padStart(2,'0')}</b></div><div class='rc'><i>ハイスコア</i><b>${window.hiv.toLocaleString()} ${U()}</b></div>${window.nh?'<div class=nr>NEW RECORD!</div>':''}</div><div class='btns'><button id="sh">共有</button><button id="go">もう一度</button><button id="mm">モード選択</button></div>`;$('go').onclick=()=>init(mode);$('mm').onclick=()=>location.reload();$('sh').onclick=shareImg}
 // input
 const keys={};let jx=0,jz=0;
-addEventListener('keydown',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=1;if(e.key==='p'||e.key==='P'||e.key==='Escape')setPause(!paused);if(e.key==='e'||e.key==='E'||e.key===' ')tryRoulette();if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
+addEventListener('keydown',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=1;if(e.key==='p'||e.key==='P'||e.key==='Escape')setPause(!paused);if((e.key==='e'||e.key==='E'||e.key===' ')&&!e.repeat)tryRoulette();if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=0});
-function near(){return mall||mimic?false:coop?Math.hypot(P.x-R2X,P.z-R2Z)<3.6:Math.hypot(P.x-RX,P.z-RZ)<3.6}
-function nb(){return !coop&&!mall&&!mimic&&btns.find(b=>!b.used&&Math.hypot(P.x-b.x,P.z-b.z)<2.8)}
-function nrv(){return !mall&&!mimic&&rv.left>0&&Math.hypot(P.x-rv.x,P.z-rv.z)<2.8&&(!coop||score>=100000)}
+function near(){return mall||mimic||dark?false:coop?Math.hypot(P.x-R2X,P.z-R2Z)<3.6:Math.hypot(P.x-RX,P.z-RZ)<3.6}
+function nb(){return !coop&&!mall&&!mimic&&!dark&&btns.find(b=>!b.used&&Math.hypot(P.x-b.x,P.z-b.z)<2.8)}
+function nrv(){return !mall&&!mimic&&!dark&&rv.left>0&&Math.hypot(P.x-rv.x,P.z-rv.z)<2.8&&(!coop||score>=100000)}
 function ncp(){if(!coop||fol.length>=3)return null;if(onis.some(o=>Math.hypot(o.x-P.x,o.z-P.z)<8))return null;return runs.find(r=>r.state==='free'&&!r.coop&&Math.hypot(r.x-P.x,r.z-P.z)<2.8)||null}
 function nmb(){return mall?(mbtns.find(b=>!b.used&&Math.hypot(P.x-b.x,P.z-b.z)<2.8)||null):null}
 function killReal(n){const real=onis.filter(o=>!o.dummy).sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z));for(let i=0;i<n&&i<real.length;i++){onis.splice(onis.indexOf(real[i]),1);ents.remove(real[i].root)}}
 function useMb(b){b.used=true;b.t.material.color.setHex(0x777777);b.t.scale.y=.08;msn++;if(msn>=3){killReal(6);note('ミッション達成！ ハンターが6体消滅した')}else note('ミッション：ボタン '+msn+'／3')}
-function ndm(){return mimic?(onis.find(o=>o.dummy&&!o.ck&&Math.hypot(o.x-P.x,o.z-P.z)<2.4)||null):null}
-function useDm(o){o.ck=true;o.ckT=5;if(o.lucky){rate+=1000;window.lk=(window.lk||0)+1;o.mark.material.color.setHex(0xffd700);note('調べた！ 当たり！ 賞金単価が+1,000pt／秒（現在 '+rate.toLocaleString()+'pt／秒）')}else{o.mark.material.color.setHex(0x888888);note('調べた… ハズレ（ただのダミーハンターだった）')}}
+function ndm(){if(!mimic)return null;let b=null,bd=2.4;for(const o of onis)if(o.dummy&&!o.ck){const d=Math.hypot(o.x-P.x,o.z-P.z);if(d<bd){bd=d;b=o}}return b}
+function useDm(o){o.ck=true;o.ckT=5;if(o.lucky){rate+=2000;window.lk=(window.lk||0)+1;o.mark.material.color.setHex(0xffd700);note('調べた！ 当たり！ 賞金単価が+2,000pt／秒（現在 '+rate.toLocaleString()+'pt／秒）')}else{o.mark.material.color.setHex(0x888888);note('調べた… ハズレ（ただのダミーハンターだった）')}}
 function doCoop(r){r.coop=true;r.flee=false;fol.push(r);note(nm(r)+'と協力！（'+fol.length+'／3人）')}
 function ntb(){return tb&&Math.hypot(P.x-tb.x,P.z-tb.z)<2.8}
 function useTb(){ents.remove(tb.g);tb=null;boost=30;for(let i=0;i<20;i++)addOni();tbOn=onis.slice(-20);setTypes();note('誘惑ボタン発動！ 30秒間 毎秒10,000pt・ハンター20体放出（終了時に消滅）')}
 function spawnTb(){if(tb){note('誘惑ボタンは既に出現中');return}let p=null;for(let i=0;i<40;i++){const q=randPt(0,0,36);p=q;if(Math.hypot(q.x-P.x,q.z-P.z)>14&&Math.hypot(q.x-11,q.z)>10)break}const g=new THREE.Group();g.position.set(p.x,0,p.z);bx(g,1.8,1,1.8,0,.5,0,0x6a1b9a);const t=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:0xff3df0}));t.scale.set(1.1,.3,1.1);t.position.y=1.15;g.add(t);const l=label('誘惑ボタン','#ff7af5',1.1);l.position.set(0,3.2,0);g.add(l);const b=new THREE.Mesh(boxG,new THREE.MeshBasicMaterial({color:0xff3df0,transparent:true,opacity:.35}));b.scale.set(.5,40,.5);b.position.y=20;g.add(b);ents.add(g);tb={x:p.x,z:p.z,g,t}}
 function useRv(){if(coop&&score<100000){note('復活には10万pt必要（現在 '+Math.floor(score).toLocaleString()+'pt）');return}if(!jailed.length){note('牢獄には誰もいない');return}rv.left--;if(coop)score=Math.max(0,score-100000);const n=[];for(let i=0;i<2&&jailed.length;i++)n.push(revive());note(n.map(nm).join('・')+'が転送で復活した'+(coop?'（-100,000pt）':''));if(rv.left<=0){rv.t.material.color.setHex(0x777777);rv.t.scale.y=.08}}
-function tryRoulette(){if(state!=='play'||spin>0||paused)return;if(cd<=0&&near()){spin=2;return}if(ntb()){useTb();return}if(nrv()){useRv();return}{const dm=ndm();if(dm){useDm(dm);return}}{const mb=nmb();if(mb){useMb(mb);return}}{const c=ncp();if(c){doCoop(c);return}}const b=nb();if(b){b.used=true;b.t.material.color.setHex(0x777777);b.t.scale.y=.08;rate+=1000;for(let i=0;i<2&&onis.length<20;i++)addOni();setTypes();note('ボタン起動！ 単価+1000pt／ハンターが2体放出された')}}
+function tryRoulette(){if(state!=='play'||spin>0||paused)return;if(cd<=0&&near()){spin=2;return}if(ntb()){useTb();return}if(nrv()){useRv();return}{const dm=ndm();if(dm){useDm(dm);return}}{const lb=nlb();if(lb){useLb();return}}{const mb=nmb();if(mb){useMb(mb);return}}{const c=ncp();if(c){doCoop(c);return}}const b=nb();if(b){b.used=true;b.t.material.color.setHex(0x777777);b.t.scale.y=.08;rate+=1000;for(let i=0;i<2&&onis.length<20;i++)addOni();setTypes();note('ボタン起動！ 単価+1000pt／ハンターが2体放出された')}}
 $('act').addEventListener('pointerdown',tryRoulette);
 const st=$('stick');function sv(e){const r=st.getBoundingClientRect(),dx=e.clientX-r.left-55,dz=e.clientY-r.top-55,l=Math.hypot(dx,dz),k=Math.min(1,l/50);
 jx=l?dx/l*k:0;jz=l?dz/l*k:0;$('knob').style.transform=`translate(${jx*40}px,${jz*40}px)`}
 st.addEventListener('pointerdown',e=>{st.setPointerCapture(e.pointerId);sv(e)});st.addEventListener('pointermove',e=>{if(e.buttons)sv(e)});
 st.addEventListener('pointerup',()=>{jx=jz=0;$('knob').style.transform=''});
-$('go').onclick=()=>init('normal');$('go2').onclick=()=>init('coop');$('go3').onclick=()=>init('mimic');refreshHi();function setPause(v){if(state!=='play')return;paused=v;if(ac){if(v)ac.suspend();else if(bgmOn)ac.resume()}$('pz').style.display=v?'flex':'none'}$('pb').onclick=()=>setPause(!paused);$('rs').onclick=()=>setPause(false);document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
+$('go').onclick=()=>init('normal');$('go2').onclick=()=>init('coop');$('go3').onclick=()=>init('mimic');$('go4').onclick=()=>init('dark');refreshHi();function setPause(v){if(state!=='play')return;paused=v;if(ac){if(v)ac.suspend();else if(bgmOn)ac.resume()}$('pz').style.display=v?'flex':'none'}$('pb').onclick=()=>setPause(!paused);$('rs').onclick=()=>setPause(false);document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault());
 const SHARE_URL='';
 $('shc').onclick=()=>{$('shv').style.display='none'};$('shk').onclick=()=>{try{navigator.clipboard.writeText(window.shTxt||'')}catch(e){}$('shk').textContent='コピーしました'};
@@ -246,9 +253,14 @@ function bgmSched(){if(!ac)return;while(bgmT<ac.currentTime+.25){const s=bgmStep
 function bgmStart(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=bgmOn?.22:0;mg.connect(ac.destination);nbuf=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(bgmOn)ac.resume();if(!bgmTimer){bgmT=ac.currentTime+.1;bgmStep=0;bgmTimer=setInterval(bgmSched,50)}}catch(e){}}
 function bgmStop(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}}
 $('mb').onclick=()=>{bgmOn=!bgmOn;if(mg)mg.gain.value=bgmOn?.22:0;$('mb').textContent=bgmOn?'🔊':'🔇'};
+function setDark(on){scene.background.setHex(on?0x000000:0x8fd0ff);scene.fog.color.setHex(on?0x000000:0x8fd0ff);scene.fog.near=on?3:45;scene.fog.far=on?13:120;hemi.intensity=on?.1:.9;sun.intensity=on?.04:.6;plight.intensity=on?1.8:0;lbtns.forEach(b=>b.t.material.color.setHex(on?0x55ff88:0xffe14a))}
+function lbAny(){return dark?(lbtns.find(b=>Math.hypot(P.x-b.x,P.z-b.z)<2.8)||null):null}
+function lbCd(){return Math.max(0,5-(elapsed-(window.lbT===undefined?-1e9:window.lbT)))}
+function nlb(){return lbCd()>0?null:lbAny()}
+function useLb(){if(lbCd()>0)return;window.lbT=elapsed;darkOn=!darkOn;setDark(darkOn);note(darkOn?'照明OFF！ 賞金単価 5,000pt／秒（周りが暗くなった）':'照明ON 賞金単価 2,000pt／秒')}
 function getHi(m){try{return +localStorage.getItem('vo_hi_'+m)||0}catch(e){return 0}}
 function setHi(m,v){try{localStorage.setItem('vo_hi_'+m,v)}catch(e){}}
-function refreshHi(){[['hs1','normal'],['hs2','coop'],['hs3','mimic']].forEach(([id,m])=>{const v=getHi(m);$(id).textContent='ハイスコア '+(v?v.toLocaleString()+' pt':'—')})}
+function refreshHi(){[['hs1','normal'],['hs2','coop'],['hs3','mimic'],['hs4','dark']].forEach(([id,m])=>{const v=getHi(m);$(id).textContent='ハイスコア '+(v?v.toLocaleString()+' pt':'—')})}
 function U(){return mall?'円':'pt'}
 function tf(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function tmS(){return Math.floor(elapsed/60)+':'+String(Math.floor(elapsed%60)).padStart(2,'0')}
@@ -270,8 +282,9 @@ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
 if(state==='play'&&!paused){update(dt);
 if(state==='play'&&(window.hudT=(window.hudT||0)-dt)<=0){window.hudT=.2;const m=Math.floor(timeLeft/60),s=Math.ceil(timeLeft%60);
 $('hud').innerHTML=`<div class='tv'><i>賞金</i><b>${Math.floor(score).toLocaleString()} ${U()}</b></div><div class='tv'><i>${mall?'残り':'TIME'}</i><b>${tf(mall?Math.max(0,timeLeft):elapsed)}</b></div><div class='sub'>${(boost>0?10000:(window.dr>0?window.dr:rate)).toLocaleString()}${U()}／秒</div>`;$('hud2').innerHTML=`ハンター ${onis.length}人<br>逃走者 ${runs.filter(r=>r.state==='free').length+1}人<br>${coop?'協力 '+fol.length+'／3人'+(window.ab>0?'<br>装置 '+window.ab+'／4人搭乗':'')+'<br>消滅ルーレット '+(cd>0?Math.ceil(cd)+'秒後':'使用可'):'ルーレット '+(cd>0?Math.ceil(cd)+'秒後':'使用可')}${revealT>0?'<br>位置バレ '+Math.ceil(revealT)+'秒':''}<br>${coop?'復活ボタン （-10万pt）':'復活ボタン 残り'+rv.left+'回'}${inv>0?'<br>無敵 '+Math.ceil(inv)+'秒':''}${boost>0?'<br>誘惑ボーナス '+Math.ceil(boost)+'秒':''}`;
-if(mimic)$('hud2').innerHTML=`ハンター ${onis.filter(o=>!o.dummy).length}体<br>ダミーハンター ${onis.filter(o=>o.dummy).length}体<br>逃走者 ${runs.filter(r=>r.state==='free').length+1}人<br>当たり発見 ${window.lk||0}／2`;if(mall)$('hud2').innerHTML=`ハンター ${onis.length}人<br>逃走者 ${runs.filter(r=>r.state==='free').length+1}／20人<br><b style='color:#f5c400'>MISSION</b> ハンターを消滅させろ！<br>ボタン ${msn}／3`;const pr=$('pr');{const ac=$('act');const a=spin>0?'':(cd<=0&&near())?'ルーレット':ntb()?'誘惑':ndm()?'調べる':nmb()?'押す':nrv()?'復活':ncp()?'協力':nb()?'起動':'';ac.classList.toggle('on',!!a);if(a)ac.textContent=a}if(spin>0){pr.style.display='block';pr.textContent='ルーレット中… '+(coop?RN2[R()*4|0]:RN[R()*10|0])}else if(cd<=0&&near()){pr.style.display='block';pr.textContent='E / スペース / ボタンでルーレット'}else if(ntb()){pr.style.display='block';pr.textContent='E / スペース / ボタンで誘惑ボタンを押す（30秒間 毎秒10,000pt／ハンター+20体）'}else if(nrv()){pr.style.display='block';pr.textContent='E / スペース / ボタンで牢獄の2人を転送復活（'+(coop?'-10万pt':'残り'+rv.left+'回')+'）'}else if(coop&&rv.left>0&&Math.hypot(P.x-rv.x,P.z-rv.z)<2.8){pr.style.display='block';pr.textContent='復活には10万ptが必要です'}else if(ndm()){pr.style.display='block';pr.textContent='E / スペース / ボタンでダミーハンターを調べる'}else if(nmb()){pr.style.display='block';pr.textContent='E / スペース / ボタンでミッションボタンを押す'}else if(ncp()){pr.style.display='block';pr.textContent='E / スペース / ボタンで協力（一緒に移動）'}else if(nb()){pr.style.display='block';pr.textContent='E / スペース / ボタンで起動（単価+1000pt・ハンター+2体）'}else pr.style.display='none'}}
-if(P){window.wv=(window.wv||.35)+((paused?0:spin>0?4+spin*8:.35)-(window.wv||.35))*Math.min(1,dt*3);wheel.rotation.y+=dt*window.wv;wheel2.rotation.y-=dt*window.wv;bulbs2.forEach((b,i)=>b.material.color.setHex(spin>0?((Math.floor(t/90)+i)%2?0xffee55:0x553300):(cd>0?0x666666:0x55ff99)));slotM.forEach((m,i)=>m.material.color.setHex(i<(window.ab||0)?(Math.floor(t/150)%2?0x44ff88:0xaaffcc):0x66ccff));bulbs.forEach((b,i)=>b.material.color.setHex(spin>0?((Math.floor(t/90)+i)%2?0xffee55:0x553300):(cd>0?0x666666:0xffd23a)));sync(P,dt,P_SP);marker.rotation.y+=dt*3;marker.position.y=3.2+Math.sin(t/200)*.15;beacon.visible=revealT>0;for(const o of onis)sync(o,dt,ONI_SP);for(const r of runs)sync(r,dt,r.flee?RUN_F:RUN_N)}
+if(dark){let bd=1e9,bb=null;for(const b of lbtns){const d=Math.hypot(b.x-P.x,b.z-P.z);if(d<bd){bd=d;bb=b}}const an=Math.atan2(bb.x-P.x,-(bb.z-P.z)),ar=['↑','↗','→','↘','↓','↙','←','↖'][((Math.round(an/(PI/4))%8)+8)%8];$('hud2').innerHTML=`ハンター ${onis.length}人<br>逃走者 ${runs.filter(r=>r.state==='free').length+1}人<br>照明 ${darkOn?'OFF（暗闇）':'ON'}（${lbCd()>0?'あと'+Math.ceil(lbCd())+'秒':'切替可'}）<br>最寄りの照明電源 ${Math.round(bd)}m ${ar}`}
+if(mimic)$('hud2').innerHTML=`ハンター ${onis.filter(o=>!o.dummy).length}体<br>ダミーハンター ${onis.filter(o=>o.dummy).length}体<br>逃走者 ${runs.filter(r=>r.state==='free').length+1}人<br>当たり発見 ${window.lk||0}／2`;if(mall)$('hud2').innerHTML=`ハンター ${onis.length}人<br>逃走者 ${runs.filter(r=>r.state==='free').length+1}／20人<br><b style='color:#f5c400'>MISSION</b> ハンターを消滅させろ！<br>ボタン ${msn}／3`;const pr=$('pr');{const ac=$('act');const a=spin>0?'':(cd<=0&&near())?'ルーレット':ntb()?'誘惑':nlb()?'照明':ndm()?'調べる':nmb()?'押す':nrv()?'復活':ncp()?'協力':nb()?'起動':'';ac.classList.toggle('on',!!a);if(a)ac.textContent=a}if(spin>0){pr.style.display='block';pr.textContent='ルーレット中… '+(coop?RN2[R()*4|0]:RN[R()*10|0])}else if(cd<=0&&near()){pr.style.display='block';pr.textContent='E / スペース / ボタンでルーレット'}else if(ntb()){pr.style.display='block';pr.textContent='E / スペース / ボタンで誘惑ボタンを押す（30秒間 毎秒10,000pt／ハンター+20体）'}else if(nrv()){pr.style.display='block';pr.textContent='E / スペース / ボタンで牢獄の2人を転送復活（'+(coop?'-10万pt':'残り'+rv.left+'回')+'）'}else if(coop&&rv.left>0&&Math.hypot(P.x-rv.x,P.z-rv.z)<2.8){pr.style.display='block';pr.textContent='復活には10万ptが必要です'}else if(dark&&lbAny()&&lbCd()>0){pr.style.display='block';pr.textContent='照明の切り替えまで あと'+Math.ceil(lbCd())+'秒'}else if(nlb()){pr.style.display='block';pr.textContent='E / スペース / ボタンで照明電源を切り替える'}else if(ndm()){pr.style.display='block';pr.textContent='E / スペース / ボタンでダミーハンターを調べる'}else if(nmb()){pr.style.display='block';pr.textContent='E / スペース / ボタンでミッションボタンを押す'}else if(ncp()){pr.style.display='block';pr.textContent='E / スペース / ボタンで協力（一緒に移動）'}else if(nb()){pr.style.display='block';pr.textContent='E / スペース / ボタンで起動（単価+1000pt・ハンター+2体）'}else pr.style.display='none'}}
+if(P){window.wv=(window.wv||.35)+((paused?0:spin>0?4+spin*8:.35)-(window.wv||.35))*Math.min(1,dt*3);wheel.rotation.y+=dt*window.wv;wheel2.rotation.y-=dt*window.wv;bulbs2.forEach((b,i)=>b.material.color.setHex(spin>0?((Math.floor(t/90)+i)%2?0xffee55:0x553300):(cd>0?0x666666:0x55ff99)));slotM.forEach((m,i)=>m.material.color.setHex(i<(window.ab||0)?(Math.floor(t/150)%2?0x44ff88:0xaaffcc):0x66ccff));bulbs.forEach((b,i)=>b.material.color.setHex(spin>0?((Math.floor(t/90)+i)%2?0xffee55:0x553300):(cd>0?0x666666:0xffd23a)));sync(P,dt,P_SP);plight.position.set(P.x,3,P.z);marker.rotation.y+=dt*3;marker.position.y=3.2+Math.sin(t/200)*.15;beacon.visible=revealT>0;for(const o of onis)sync(o,dt,ONI_SP);for(const r of runs)sync(r,dt,r.flee?RUN_F:RUN_N)}
 const px=P?P.x:0,pz=P?P.z:14;cam.position.lerp(new THREE.Vector3(px,17,pz+13),Math.min(1,dt*6));cam.lookAt(px,0,pz+1);
 ren.render(scene,cam);if(window.capReq){window.capReq=false;try{const im=new Image();im.src=ren.domElement.toDataURL('image/jpeg',.9);capImg=im}catch(e){capImg=null}}requestAnimationFrame(loop)}
 cam.position.set(0,17,27);requestAnimationFrame(loop);
